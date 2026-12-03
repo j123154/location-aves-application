@@ -16,6 +16,7 @@ import 'package:aves/model/filters/filters.dart';
 import 'package:aves/model/settings/settings.dart';
 import 'package:aves/model/source/collection_lens.dart';
 import 'package:aves/model/source/collection_source.dart';
+import 'package:aves/redesign/ui/redesign_home_page.dart';
 import 'package:aves/ref/mime_types.dart';
 import 'package:aves/services/analysis_service.dart';
 import 'package:aves/services/common/services.dart';
@@ -470,6 +471,10 @@ class _HomePageState extends State<HomePage> with FeedbackMixin {
         return buildRoute((context) => const SettingsPage());
       case CollectionPage.routeName:
       default:
+        if (kRedesignHome && appMode == .main) {
+          routeName = RedesignHomePage.routeName;
+          return buildRoute((context) => RedesignHomePage(source: source));
+        }
         return buildRoute((context) => CollectionPage(source: source, filters: filters));
     }
   }

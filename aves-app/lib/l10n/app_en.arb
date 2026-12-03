@@ -1171,5 +1171,7 @@
   "panoramaEnableSensorControl": "Enable sensor control",
   "panoramaDisableSensorControl": "Disable sensor control",
 
-  "sourceViewerPageTitle": "Source"
+  "sourceViewerPageTitle": "Source",
+  "collectionRedesignAllMedia": "All media",
+  "collectionRedesignTitle": "Media"
 }

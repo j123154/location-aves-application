@@ -774,5 +774,7 @@
     "aboutCreditsStateFlags": "来自 Wikimedia Commons 的地区旗帜。它们位于公共领域，除了：",
     "exportEntryDialogDimension": "尺寸：",
     "sortRandomly": "随机",
-    "settingsThumbnailShowFormat": "显示格式"
+    "settingsThumbnailShowFormat": "显示格式",
+  "collectionRedesignAllMedia": "全部媒体",
+  "collectionRedesignTitle": "媒体集"
 }

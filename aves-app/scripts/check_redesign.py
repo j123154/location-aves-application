@@ -78,6 +78,20 @@ if "editCamera" not in actions:
 if ".editCamera" not in actions:
     errors.append("editCamera not included in any action group")
 
+home = read("lib/redesign/ui/redesign_home_page.dart")
+for needle in ["RedesignHomePage", "kRedesignHome", "ThumbnailImage", "EditEntryCameraDialog", "AlbumListPage", "AmapWebViewPage"]:
+    if needle not in home:
+        errors.append(f"redesign home missing: {needle}")
+if "RedesignHomePage" not in read("lib/widgets/home/home_page.dart"):
+    errors.append("redesign home is not wired into HomePage")
+for path in ["lib/redesign/map/amap_config.dart", "lib/redesign/map/amap_config_page.dart", "lib/redesign/map/amap_webview_page.dart"]:
+    if not (ROOT / path).exists():
+        errors.append(f"amap file missing: {path}")
+if "webview_flutter" not in read("pubspec.yaml"):
+    errors.append("webview_flutter dependency missing")
+if "webview_flutter" not in read("flavors/pubspec_play.yaml"):
+    errors.append("webview_flutter missing from play flavor")
+
 delegate = read("lib/widgets/collection/entry_set_action_delegate.dart")
 for needle in ["case .editCamera", "_editCamera", "selectCamera"]:
     if needle not in delegate:

@@ -146,6 +146,7 @@ dependencies:
   screen_brightness:
   shamsi_date:
   shared_preferences:
+  webview_flutter:
   shelf:
   smooth_page_indicator:
   sqflite:

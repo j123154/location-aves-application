@@ -5,6 +5,8 @@ import 'package:aves/app_mode.dart';
 import 'package:aves/model/entry/entry.dart';
 import 'package:aves/model/filters/container/dynamic_album.dart';
 import 'package:aves/model/filters/container/set_and.dart';
+import 'package:aves/model/filters/filters.dart';
+import 'package:aves/model/filters/mime.dart';
 import 'package:aves/model/filters/trash.dart';
 import 'package:aves/model/query.dart';
 import 'package:aves/model/selection.dart';
@@ -45,6 +47,8 @@ import 'package:collection/collection.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
+enum _MediaScope { all, photos, videos }
 
 class const CollectionAppBar({
   super.key,
@@ -349,18 +353,86 @@ class _CollectionAppBarState extends State<CollectionAppBar> with RouteAware, Si
       } else {
         titleText = l10n.collectionPageTitle;
       }
-      Widget title = FadingLine(titleText);
+
+      if (appMode.isPickingMedia || isTrash) {
+        Widget title = FadingLine(titleText);
+        if (appMode == .main) {
+          title = SourceStateAwareAppBarTitle(
+            title: title,
+            source: source,
+          );
+        }
+        return InteractiveAppBarTitle(
+          onTap: appMode.canNavigate ? _goToSearch : null,
+          child: title,
+        );
+      }
+
+      Widget title = _buildRedesignTitle(context);
       if (appMode == .main) {
         title = SourceStateAwareAppBarTitle(
           title: title,
           source: source,
         );
       }
-      return InteractiveAppBarTitle(
-        onTap: appMode.canNavigate ? _goToSearch : null,
-        child: title,
-      );
+      return title;
     }
+  }
+
+  Widget _buildRedesignTitle(BuildContext context) {
+    final l10n = context.l10n;
+    final scope = collection.filters.contains(MimeFilter.video)
+        ? _MediaScope.videos
+        : collection.filters.contains(MimeFilter.image)
+        ? _MediaScope.photos
+        : _MediaScope.all;
+
+    return PopupMenuButton<_MediaScope>(
+      tooltip: l10n.collectionRedesignTitle,
+      initialValue: scope,
+      onSelected: (value) {
+        collection.removeFilter(MimeFilter.image);
+        collection.removeFilter(MimeFilter.video);
+        switch (value) {
+          case .all:
+            break;
+          case .photos:
+            collection.addFilters(<CollectionFilter>{MimeFilter.image});
+          case .videos:
+            collection.addFilters(<CollectionFilter>{MimeFilter.video});
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: _MediaScope.all,
+          child: Text(l10n.collectionRedesignAllMedia),
+        ),
+        PopupMenuItem(
+          value: _MediaScope.photos,
+          child: Text(l10n.filterMimeImageLabel),
+        ),
+        PopupMenuItem(
+          value: _MediaScope.videos,
+          child: Text(l10n.filterMimeVideoLabel),
+        ),
+      ],
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.collectionRedesignTitle,
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w600,
+              letterSpacing: -0.6,
+              height: 1.14,
+            ),
+          ),
+          const SizedBox(width: 2),
+          const Icon(AIcons.down, size: 22),
+        ],
+      ),
+    );
   }
 
   List<Widget> _buildActions(BuildContext context, Selection<AvesEntry> selection, double maxWidth) {
