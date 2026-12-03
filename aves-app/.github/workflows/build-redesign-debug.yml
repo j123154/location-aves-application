@@ -33,8 +33,8 @@ jobs:
 
       - name: Apply play flavor
         run: |
-          cp flavors/pubspec_play.lock pubspec.lock
           cp flavors/pubspec_play.yaml pubspec.yaml
+          rm -f pubspec.lock
           flutter pub get
 
       - name: Static redesign preflight
