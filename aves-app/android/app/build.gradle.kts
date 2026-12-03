@@ -12,7 +12,7 @@ plugins {
 // `packageName` is the Kotlin/namespace package of the upstream code.
 // `appId` is the installable application id for this redesign fork.
 val packageName = "deckers.thibault.aves"
-val appId = "com.laocation.avesredesign"
+val appId = "com.location.avesredesign"
 
 // Keys
 

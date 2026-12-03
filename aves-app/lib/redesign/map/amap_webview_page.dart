@@ -17,10 +17,12 @@ class const AmapWebViewPage({
 
 class _AmapWebViewPageState extends State<AmapWebViewPage> {
   late final WebViewController _controller;
+  late LatLng _selected;
 
   @override
   void initState() {
     super.initState();
+    _selected = widget.initialLocation ?? const LatLng(30.2741, 120.1551);
     _controller = WebViewController();
     unawaited(_controller.setJavaScriptMode(JavaScriptMode.unrestricted));
     unawaited(_controller.setBackgroundColor(const Color(0xFFFAFAF9)));
@@ -42,12 +44,99 @@ class _AmapWebViewPageState extends State<AmapWebViewPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAF9),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFFAFAF9),
-        surfaceTintColor: Colors.transparent,
-        title: const Text('选择位置'),
+      body: Stack(
+        children: [
+          Positioned.fill(child: WebViewWidget(controller: _controller)),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            child: SafeArea(
+              bottom: false,
+              child: Container(
+                height: 56,
+                color: const Color(0xE6FAFAF9),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 64,
+                      child: IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(AIcons.previous, color: Color(0xFF18181B)),
+                        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                      ),
+                    ),
+                    const Expanded(
+                      child: Text(
+                        '拍摄位置',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFF18181B),
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.17,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 64),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SafeArea(
+              top: false,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                decoration: const BoxDecoration(
+                  color: Color(0xF7FAFAF9),
+                  border: Border(top: BorderSide(color: Color(0xFFE4E4E7), width: 0.5)),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(AIcons.location, size: 18, color: Color(0xFF2563EB)),
+                        const SizedBox(width: 8),
+                        const Text(
+                          '在地图上点选位置',
+                          style: TextStyle(color: Color(0xFF18181B), fontSize: 14, fontWeight: FontWeight.w500),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${_selected.latitude.toStringAsFixed(5)}, ${_selected.longitude.toStringAsFixed(5)}',
+                          style: const TextStyle(color: Color(0xFF6B6B73), fontSize: 11),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 52,
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.pop(context, _selected),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF18181B),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                        ),
+                        child: const Text('应用此位置'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
-      body: WebViewWidget(controller: _controller),
     );
   }
 
@@ -57,7 +146,11 @@ class _AmapWebViewPageState extends State<AmapWebViewPage> {
       final lat = (data['lat'] as num?)?.toDouble();
       final lng = (data['lng'] as num?)?.toDouble();
       if (lat == null || lng == null || !mounted) return;
-      Navigator.of(context).pop(LatLng(lat, lng));
+      if (data['type'] == 'move') {
+        setState(() => _selected = LatLng(lat, lng));
+      } else {
+        Navigator.of(context).pop(LatLng(lat, lng));
+      }
     } catch (_) {
       // ignore malformed messages from the web page
     }
@@ -82,6 +175,7 @@ class _AmapWebViewPageState extends State<AmapWebViewPage> {
     #hint { position: absolute; left: 16px; right: 16px; top: 16px; z-index: 2; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.92); box-shadow: 0 8px 24px rgba(24,24,27,.08); font-size: 13px; color: #18181b; }
     #apply { position: absolute; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 2; height: 50px; border: 0; border-radius: 14px; background: #18181b; color: #fff; font-size: 15px; font-weight: 600; }
     #error { display: none; position: absolute; inset: 0; z-index: 3; padding: 24px; background: #fafaf9; color: #dc2626; font-size: 14px; line-height: 1.6; }
+    #hint, #apply { display: none; }
   </style>
   <script>
     window._AMapSecurityConfig = { securityJsCode: $jscode };
@@ -116,6 +210,13 @@ class _AmapWebViewPageState extends State<AmapWebViewPage> {
       map.add(marker);
       map.on('click', function (e) {
         marker.setPosition(e.lnglat);
+        if (window.AvesAmap) {
+          AvesAmap.postMessage(JSON.stringify({
+            type: 'move',
+            lat: e.lnglat.lat,
+            lng: e.lnglat.lng
+          }));
+        }
       });
       document.getElementById('apply').onclick = function () {
         var position = marker.getPosition();

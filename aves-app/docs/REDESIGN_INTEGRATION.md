@@ -71,7 +71,7 @@
 
 ## Android 构建
 
-**applicationId**：`com.laocation.avesredesign`（按提供的字符串原样设置；debug 构建会自动加 `.debug`，即 `com.laocation.avesredesign.debug`）。Kotlin 代码的 `namespace` 仍是 `deckers.thibault.aves`，只换安装包身份，不搬动原生源码目录。`google-services.json` 的 `package_name` 已同步到新 id；正式发布时请换成你自己 Firebase 项目的配置。
+**applicationId**：`com.location.avesredesign`（按提供的字符串原样设置；debug 构建会自动加 `.debug`，即 `com.location.avesredesign.debug`）。Kotlin 代码的 `namespace` 仍是 `deckers.thibault.aves`，只换安装包身份，不搬动原生源码目录。`google-services.json` 的 `package_name` 已同步到新 id；正式发布时请换成你自己 Firebase 项目的配置。
 
 > 注意：`laocation` 如果是 `location` 的笔误，请在发布前改；applicationId 一旦上架就不能再改。
 
@@ -93,7 +93,7 @@ CI 的 debug APK 工作流已经放在 `.github/workflows/build-redesign-debug.y
 
 ## 当前状态
 
-- applicationId 已设为 `com.laocation.avesredesign`。
+- applicationId 已设为 `com.location.avesredesign`。
 - 相机编辑已接入批量选择菜单。
 - Android debug APK 工作流已就绪，但尚未实际运行。
 - 新增 `scripts/check_redesign.py` 静态预检，已在本机通过：applicationId、`google-services.json`、相机动作/历史/EXIF 标签、文案键和 CI 步骤都能对上。

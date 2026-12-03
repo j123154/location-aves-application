@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_ID = "com.laocation.avesredesign"
+APP_ID = "com.location.avesredesign"
 BRANDS = ["一加", "红米", "真我", "魅族"]
 
 errors = []
@@ -79,14 +79,20 @@ if ".editCamera" not in actions:
     errors.append("editCamera not included in any action group")
 
 home = read("lib/redesign/ui/redesign_home_page.dart")
-for needle in ["RedesignHomePage", "kRedesignHome", "ThumbnailImage", "EditEntryCameraDialog", "AlbumListPage", "AmapWebViewPage"]:
+for needle in ["RedesignHomePage", "kRedesignHome", "ThumbnailImage", "BatchPage", "RedesignAlbumsPage", "RedesignSettingsPage", "RedesignViewerPage"]:
     if needle not in home:
         errors.append(f"redesign home missing: {needle}")
 if "RedesignHomePage" not in read("lib/widgets/home/home_page.dart"):
     errors.append("redesign home is not wired into HomePage")
-for path in ["lib/redesign/map/amap_config.dart", "lib/redesign/map/amap_config_page.dart", "lib/redesign/map/amap_webview_page.dart"]:
+for path in ["lib/redesign/map/amap_config.dart", "lib/redesign/map/amap_config_page.dart", "lib/redesign/map/amap_webview_page.dart", "lib/redesign/ui/batch_camera_page.dart", "lib/redesign/ui/batch_page.dart", "lib/redesign/ui/batch_time_page.dart", "lib/redesign/ui/redesign_albums_page.dart", "lib/redesign/ui/redesign_settings_page.dart", "lib/redesign/ui/redesign_viewer_page.dart"]:
     if not (ROOT / path).exists():
-        errors.append(f"amap file missing: {path}")
+        errors.append(f"redesign file missing: {path}")
+if "RedesignAlbumsPage" not in read("lib/redesign/ui/redesign_home_page.dart"):
+    errors.append("RedesignAlbumsPage is not wired into home")
+if "BatchCameraPage" not in read("lib/widgets/common/action_mixins/entry_editor.dart"):
+    errors.append("BatchCameraPage is not wired into EntryEditorMixin")
+if "BatchTimePage" not in read("lib/redesign/ui/batch_page.dart"):
+    errors.append("BatchTimePage is not wired into BatchPage")
 if "webview_flutter" not in read("pubspec.yaml"):
     errors.append("webview_flutter dependency missing")
 if "webview_flutter" not in read("flavors/pubspec_play.yaml"):

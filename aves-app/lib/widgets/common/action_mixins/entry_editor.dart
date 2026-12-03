@@ -17,7 +17,7 @@ import 'package:aves/widgets/collection/entry_set_action_delegate.dart';
 import 'package:aves/widgets/common/extensions/build_context.dart';
 import 'package:aves/widgets/dialogs/aves_confirmation_dialog.dart';
 import 'package:aves/widgets/dialogs/aves_dialog.dart';
-import 'package:aves/widgets/dialogs/entry_editors/edit_camera_dialog.dart';
+import 'package:aves/redesign/ui/batch_camera_page.dart';
 import 'package:aves/widgets/dialogs/entry_editors/edit_date_dialog.dart';
 import 'package:aves/widgets/dialogs/entry_editors/edit_description_dialog.dart';
 import 'package:aves/widgets/dialogs/entry_editors/edit_location_dialog.dart';
@@ -44,12 +44,11 @@ mixin EntryEditorMixin {
   Future<CameraMetadata?> selectCamera(BuildContext context, Set<AvesEntry> entries) async {
     if (entries.isEmpty) return null;
 
-    return showAvesDialog<CameraMetadata>(
-      context: context,
-      builder: (context) => EditEntryCameraDialog(
-        entryCount: entries.length,
+    return Navigator.of(context).push<CameraMetadata>(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: BatchCameraPage.routeName),
+        builder: (_) => BatchCameraPage(entryCount: entries.length),
       ),
-      routeSettings: const RouteSettings(name: EditEntryCameraDialog.routeName),
     );
   }
 

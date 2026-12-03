@@ -22,4 +22,10 @@ class const AmapConfig({
     await prefs.setString(_keyPref, key.trim());
     await prefs.setString(_jscodePref, jscode.trim());
   }
+
+  static Future<void> clear() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyPref);
+    await prefs.remove(_jscodePref);
+  }
 }
