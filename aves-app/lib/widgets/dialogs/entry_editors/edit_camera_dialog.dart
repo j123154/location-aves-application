@@ -7,15 +7,11 @@ import 'package:aves/widgets/common/providers/media_query_data_provider.dart';
 import 'package:aves/widgets/dialogs/aves_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
-class EditEntryCameraDialog extends StatefulWidget {
+class const EditEntryCameraDialog({
+  super.key,
+  required final int entryCount,
+}) extends StatefulWidget {
   static const routeName = '/dialog/edit_entry_camera';
-
-  final int entryCount;
-
-  const EditEntryCameraDialog({
-    super.key,
-    required this.entryCount,
-  });
 
   @override
   State<EditEntryCameraDialog> createState() => _EditEntryCameraDialogState();

@@ -2,29 +2,17 @@
 ///
 /// This is intentionally independent from the rest of Aves so it can also be
 /// reused by a future iOS target.
-class CameraMetadata {
-  final String brand;
-  final String model;
-  final String lens;
-  final String aperture;
-  final String shutter;
-  final String iso;
-  final String focal;
-  final bool writeXmp;
-  final int savedAt;
-
-  const CameraMetadata({
-    required this.brand,
-    required this.model,
-    this.lens = '后置三摄',
-    this.aperture = '',
-    this.shutter = '',
-    this.iso = '',
-    this.focal = '',
-    this.writeXmp = true,
-    this.savedAt = 0,
-  });
-
+class const CameraMetadata({
+  required final String brand,
+  required final String model,
+  final String lens = '后置三摄',
+  final String aperture = '',
+  final String shutter = '',
+  final String iso = '',
+  final String focal = '',
+  final bool writeXmp = true,
+  final int savedAt = 0,
+}) {
   String get summary => [aperture, shutter, iso, focal].where((v) => v.isNotEmpty).join(' · ');
 
   Map<String, dynamic> toJson() => {
@@ -39,7 +27,7 @@ class CameraMetadata {
         'savedAt': savedAt,
       };
 
-  factory CameraMetadata.fromJson(Map<String, dynamic> json) {
+  static CameraMetadata fromJson(Map<String, dynamic> json) {
     String read(String key) => (json[key] as String?)?.trim() ?? '';
     return CameraMetadata(
       brand: read('brand'),
