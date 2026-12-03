@@ -1,0 +1,60 @@
+name: Build redesign debug APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-debug:
+    name: Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK for Android Gradle plugin
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Apply play flavor
+        run: |
+          cp flavors/pubspec_play.lock pubspec.lock
+          cp flavors/pubspec_play.yaml pubspec.yaml
+          flutter pub get --enforce-lockfile
+
+      - name: Static redesign preflight
+        run: python3 scripts/check_redesign.py
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Camera metadata unit test
+        run: flutter test test/redesign/camera_metadata_test.dart
+
+      - name: Build debug APK
+        run: flutter build apk --debug -t lib/main_play.dart --flavor play
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: aves-redesign-debug-apk
+          path: build/app/outputs/**/*.apk
+          if-no-files-found: error
