@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_declarations, unnecessary_brace_in_string_interps
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -780,7 +781,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
 
   Widget _buildSelectionBar(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
-    final height = 49 + math.max(34.0, bottom);
+    final height = 49.0 + math.max(34.0, bottom);
     return Container(
       height: height,
       padding: EdgeInsets.fromLTRB(20, 0, 20, math.max(34.0, bottom)),

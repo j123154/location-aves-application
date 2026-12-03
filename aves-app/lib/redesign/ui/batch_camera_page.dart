@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_declarations, unnecessary_brace_in_string_interps
 import 'package:aves/redesign/camera/camera_brands.dart';
 import 'package:aves/redesign/camera/camera_history_store.dart';
 import 'package:aves/redesign/camera/camera_metadata.dart';

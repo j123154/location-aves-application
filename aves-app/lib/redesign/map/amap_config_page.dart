@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_declarations, unnecessary_brace_in_string_interps
 import 'package:aves/redesign/map/amap_config.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -478,10 +479,6 @@ class const _MapPreviewPainter() extends CustomPainter {
       canvas.drawLine(Offset(0, y), Offset(350, y), grid);
     }
 
-    final road = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
     canvas.drawPath(
       Path()
         ..moveTo(-8, 48)
