@@ -17,6 +17,7 @@ import 'package:aves/model/settings/settings.dart';
 import 'package:aves/model/source/collection_lens.dart';
 import 'package:aves/model/source/collection_source.dart';
 import 'package:aves/redesign/ui/redesign_home_page.dart';
+import 'package:aves/redesign/ui/redesign_shell.dart';
 import 'package:aves/ref/mime_types.dart';
 import 'package:aves/services/analysis_service.dart';
 import 'package:aves/services/common/services.dart';
@@ -272,7 +273,9 @@ class _HomePageState extends State<HomePage> with FeedbackMixin {
           final source = context.read<CollectionSource>();
           if (source.loadedScope != CollectionSource.fullScope) {
             await reportService.log('Initialize source to start app with mode=$appMode, loaded scope=${source.loadedScope}');
-            final loadTopEntriesFirst = settings.homeNavItem.route == CollectionPage.routeName && settings.homeCustomCollection.isEmpty;
+            // The redesign home shows the full day feed immediately, so it
+            // cannot start with a partially loaded top-entry set.
+            final loadTopEntriesFirst = !kRedesignHome && settings.homeNavItem.route == CollectionPage.routeName && settings.homeCustomCollection.isEmpty;
             source.canAnalyze = true;
             await source.init(scope: CollectionSource.fullScope, loadTopEntriesFirst: loadTopEntriesFirst);
           }
@@ -472,8 +475,8 @@ class _HomePageState extends State<HomePage> with FeedbackMixin {
       case CollectionPage.routeName:
       default:
         if (kRedesignHome && appMode == .main) {
-          routeName = RedesignHomePage.routeName;
-          return buildRoute((context) => RedesignHomePage(source: source));
+          routeName = RedesignShell.routeName;
+          return buildRoute((context) => RedesignShell(source: source));
         }
         return buildRoute((context) => CollectionPage(source: source, filters: filters));
     }

@@ -82,9 +82,9 @@ home = read("lib/redesign/ui/redesign_home_page.dart")
 for needle in ["RedesignHomePage", "kRedesignHome", "ThumbnailImage", "BatchPage", "RedesignAlbumsPage", "RedesignSettingsPage", "RedesignViewerPage"]:
     if needle not in home:
         errors.append(f"redesign home missing: {needle}")
-if "RedesignHomePage" not in read("lib/widgets/home/home_page.dart"):
-    errors.append("redesign home is not wired into HomePage")
-for path in ["lib/redesign/map/amap_config.dart", "lib/redesign/map/amap_config_page.dart", "lib/redesign/map/amap_webview_page.dart", "lib/redesign/ui/batch_camera_page.dart", "lib/redesign/ui/batch_page.dart", "lib/redesign/ui/batch_time_page.dart", "lib/redesign/ui/redesign_albums_page.dart", "lib/redesign/ui/redesign_settings_page.dart", "lib/redesign/ui/redesign_viewer_page.dart"]:
+if "RedesignShell" not in read("lib/widgets/home/home_page.dart"):
+    errors.append("redesign shell is not wired into HomePage")
+for path in ["lib/redesign/map/amap_config.dart", "lib/redesign/map/amap_config_page.dart", "lib/redesign/map/amap_webview_page.dart", "lib/redesign/theme/redesign_theme.dart", "lib/redesign/ui/batch_camera_page.dart", "lib/redesign/ui/batch_location_page.dart", "lib/redesign/ui/batch_page.dart", "lib/redesign/ui/batch_time_page.dart", "lib/redesign/ui/redesign_albums_page.dart", "lib/redesign/ui/redesign_settings_page.dart", "lib/redesign/ui/redesign_viewer_page.dart", "lib/redesign/ui/redesign_shell.dart", "lib/redesign/ui/redesign_tab_bar.dart"]:
     if not (ROOT / path).exists():
         errors.append(f"redesign file missing: {path}")
 if "RedesignAlbumsPage" not in read("lib/redesign/ui/redesign_home_page.dart"):

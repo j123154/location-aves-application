@@ -11,6 +11,7 @@ import 'package:aves/model/source/collection_lens.dart';
 import 'package:aves/model/source/collection_source.dart';
 import 'package:aves/redesign/map/amap_config.dart';
 import 'package:aves/redesign/map/amap_config_page.dart';
+import 'package:aves/redesign/theme/redesign_theme.dart';
 import 'package:aves/redesign/ui/batch_page.dart';
 import 'package:aves/redesign/ui/redesign_albums_page.dart';
 import 'package:aves/redesign/ui/redesign_settings_page.dart';
@@ -27,9 +28,11 @@ const bool kRedesignHome = bool.fromEnvironment('REDESIGN_HOME', defaultValue: t
 ///
 /// It uses the same `CollectionSource`/`CollectionLens` as Aves, so the photos,
 /// videos and metadata are real.
-class const RedesignHomePage({
+class RedesignHomePage({
   super.key,
   required final CollectionSource source,
+  final bool embedded = false,
+  final ValueChanged<bool>? onSelectionModeChanged,
 }) extends StatefulWidget {
   static const routeName = '/redesign/home';
 
@@ -38,13 +41,13 @@ class const RedesignHomePage({
 }
 
 class _RedesignHomePageState extends State<RedesignHomePage> {
-  static const _bg = Color(0xFFFAFAF9);
-  static const _surface = Color(0xFFFFFFFF);
-  static const _text = Color(0xFF18181B);
-  static const _muted = Color(0xFF6B6B73);
-  static const _line = Color(0xFFE4E4E7);
-  static const _accent = Color(0xFF2563EB);
-  static const _accentSoft = Color(0xFFEEF4FF);
+  static Color get _bg => RedesignTheme.palette.bg;
+  static Color get _surface => RedesignTheme.palette.surface;
+  static Color get _text => RedesignTheme.palette.text;
+  static Color get _muted => RedesignTheme.palette.muted;
+  static Color get _line => RedesignTheme.palette.line;
+  static Color get _accent => RedesignTheme.palette.accent;
+  static Color get _accentSoft => RedesignTheme.palette.accentSoft;
 
   final GlobalKey _titleKey = GlobalKey();
   final Set<AvesEntry> _selected = {};
@@ -106,18 +109,25 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
             final entries = _filteredEntries;
             return CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(child: _buildHeader(context, entries)),
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: _HomeHeaderDelegate(
+                    child: _buildHeader(context, entries),
+                  ),
+                ),
                 if (_scope == _MediaScope.videos)
                   SliverToBoxAdapter(child: _buildVideoFeed(context, entries))
                 else
                   ..._buildDayFeed(context, entries),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                SliverToBoxAdapter(child: SizedBox(height: 24)),
               ],
             );
           },
         ),
       ),
-      bottomNavigationBar: selecting ? _buildSelectionBar(context) : _buildTabBar(context),
+      bottomNavigationBar: selecting
+          ? _buildSelectionBar(context)
+          : (widget.embedded ? null : _buildTabBar(context)),
     );
   }
 
@@ -128,7 +138,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
     final now = DateTime.now();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -140,7 +150,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Text(
+                    Text(
                       'aves',
                       style: TextStyle(
                         color: _text,
@@ -153,26 +163,26 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                     Container(
                       width: 4,
                       height: 4,
-                      margin: const EdgeInsets.only(left: 2, bottom: 2),
-                      decoration: const BoxDecoration(color: _accent, shape: BoxShape.circle),
+                      margin: EdgeInsets.only(left: 2, bottom: 2),
+                      decoration: BoxDecoration(color: _accent, shape: BoxShape.circle),
                     ),
                   ],
                 ),
-                const Spacer(),
+                Spacer(),
                 TextButton(
                   onPressed: _toggleSelecting,
                   style: TextButton.styleFrom(
                     foregroundColor: _text,
-                    minimumSize: const Size(44, 44),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                    minimumSize: Size(44, 44),
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    textStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
                   ),
                   child: Text(_selecting ? '完成' : '选择'),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -191,7 +201,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                             children: [
                               Text(
                                 l10n.collectionRedesignTitle,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: _text,
                                   fontSize: 34,
                                   fontWeight: FontWeight.w600,
@@ -199,8 +209,8 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                                   height: 1.14,
                                 ),
                               ),
-                              const SizedBox(width: 6),
-                              const Padding(
+                              SizedBox(width: 6),
+                              Padding(
                                 padding: EdgeInsets.only(top: 7),
                                 child: Icon(AIcons.down, size: 20, color: _muted),
                               ),
@@ -209,26 +219,26 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 7),
+                    SizedBox(height: 7),
                     Text(
                       meta,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: _muted, fontSize: 14, height: 1.4),
+                      style: TextStyle(color: _muted, fontSize: 14, height: 1.4),
                     ),
                   ],
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(bottom: 4),
+                padding: EdgeInsets.only(bottom: 4),
                 child: Text(
                   '最近同步 ${now.hour}:${now.minute.toString().padLeft(2, '0')}',
-                  style: const TextStyle(color: _muted, fontSize: 12, height: 1.2),
+                  style: TextStyle(color: _muted, fontSize: 12, height: 1.2),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
           _buildSegmented(context),
         ],
       ),
@@ -243,12 +253,12 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       (_Segment.favourites, '收藏'),
     ];
     return Container(
-      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: _line, width: 0.5))),
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: _line, width: 0.5))),
       child: Row(
         children: [
           for (final item in items)
             Padding(
-              padding: const EdgeInsets.only(right: 24),
+              padding: EdgeInsets.only(right: 24),
               child: InkWell(
                 onTap: () => setState(() => _segment = item.$1),
                 child: SizedBox(
@@ -264,13 +274,13 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                           fontWeight: _segment == item.$1 ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                       Container(
                         height: 2,
                         width: 20,
                         decoration: BoxDecoration(
                           color: _segment == item.$1 ? _accent : Colors.transparent,
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(2)),
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(2)),
                         ),
                       ),
                     ],
@@ -288,11 +298,11 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       return [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 80),
+            padding: EdgeInsets.symmetric(vertical: 80),
             child: Center(
               child: Text(
                 context.l10n.collectionEmptyImages,
-                style: const TextStyle(color: _muted, fontSize: 14),
+                style: TextStyle(color: _muted, fontSize: 14),
               ),
             ),
           ),
@@ -313,7 +323,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       final dayEntries = days[day]!;
       if (i > 0) {
         slivers.add(
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.fromLTRB(20, 34, 20, 17),
               child: Divider(height: 1, thickness: 0.5, color: _line),
@@ -332,43 +342,95 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
 
   Widget _buildDayHead(BuildContext context, DateTime day, List<AvesEntry> entries) {
     final place = entries.firstWhereOrNull((entry) => entry.hasAddress)?.addressDetails?.place;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${day.month} 月 ${day.day} 日',
-                  style: const TextStyle(
-                    color: _text,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.16,
-                    height: 1.25,
-                  ),
+    final allSelected = entries.isNotEmpty && entries.every(_selected.contains);
+    return Semantics(
+      button: true,
+      label: '选择这一天的全部照片',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _toggleDay(entries),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              AnimatedContainer(
+                duration: Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                width: _selecting ? 22 : 0,
+                margin: EdgeInsets.only(right: _selecting ? 8 : 0),
+                child: _selecting
+                    ? Padding(
+                        padding: EdgeInsets.only(bottom: 18),
+                        child: _buildDayCheck(allSelected),
+                      )
+                    : null,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${day.month} 月 ${day.day} 日',
+                      style: TextStyle(
+                        color: allSelected ? _accent : _text,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.16,
+                        height: 1.25,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      '${_weekday(day)}${place == null ? '' : ' · $place'}',
+                      style: TextStyle(color: _muted, fontSize: 12, height: 1.4),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  '${_weekday(day)}${place == null ? '' : ' · $place'}',
-                  style: const TextStyle(color: _muted, fontSize: 12, height: 1.4),
+              ),
+              Padding(
+                padding: EdgeInsets.only(bottom: 1),
+                child: Text(
+                  '${entries.length} 张',
+                  style: TextStyle(color: allSelected ? _accent : _muted, fontSize: 12, height: 1.4),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 1),
-            child: Text(
-              '${entries.length} 张',
-              style: const TextStyle(color: _muted, fontSize: 12, height: 1.4),
-            ),
-          ),
-        ],
+        ),
       ),
     );
+  }
+
+  Widget _buildDayCheck(bool selected) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 1),
+      child: Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(
+          color: selected ? _accent : _surface,
+          shape: BoxShape.circle,
+          border: Border.all(color: selected ? _accent : Color(0xFFD4D4D8), width: 1.5),
+        ),
+        child: selected ? Icon(AIcons.checked, size: 13, color: Colors.white) : null,
+      ),
+    );
+  }
+
+  void _toggleDay(List<AvesEntry> entries) {
+    if (entries.isEmpty) return;
+    final allSelected = entries.every(_selected.contains);
+    final enterSelection = !_selecting;
+    setState(() {
+      _selecting = true;
+      if (allSelected) {
+        _selected.removeAll(entries);
+      } else {
+        _selected.addAll(entries);
+      }
+    });
+    if (enterSelection) widget.onSelectionModeChanged?.call(true);
   }
 
   Widget _buildHero(BuildContext context, AvesEntry entry) {
@@ -378,7 +440,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
     final sub = entry.addressDetails?.adminArea;
     final extent = MediaQuery.sizeOf(context).width - 40;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _onEntryTap(entry),
@@ -396,7 +458,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                   devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                   fit: BoxFit.cover,
                 ),
-                const DecoratedBox(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.center,
@@ -421,7 +483,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                               place ?? '本地照片',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -429,12 +491,12 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                                 height: 1.35,
                               ),
                             ),
-                            const SizedBox(height: 2),
+                            SizedBox(height: 2),
                             Text(
                               sub ?? '未标注地点',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 11,
                                 letterSpacing: 0.44,
@@ -447,7 +509,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                       if (date != null)
                         Text(
                           _time(date),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.white,
                             fontSize: 12,
                             height: 1.2,
@@ -484,12 +546,12 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
     }
     final width = (MediaQuery.sizeOf(context).width - 40 - 6) / 2;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+      padding: EdgeInsets.fromLTRB(20, 6, 20, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: _buildMasonryColumn(context, left, width)),
-          const SizedBox(width: 6),
+          SizedBox(width: 6),
           Expanded(child: _buildMasonryColumn(context, right, width)),
         ],
       ),
@@ -501,7 +563,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       children: [
         for (var i = 0; i < entries.length; i++)
           Padding(
-            padding: const EdgeInsets.only(bottom: 6),
+            padding: EdgeInsets.only(bottom: 6),
             child: _buildTile(context, entries[i], width, i.isEven ? 4 / 5 : 1),
           ),
       ],
@@ -528,7 +590,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                 fit: BoxFit.cover,
               ),
               if (entry.isVideo)
-                const Center(
+                Center(
                   child: DecoratedBox(
                     decoration: BoxDecoration(color: Color(0x6B18181B), shape: BoxShape.circle),
                     child: SizedBox(
@@ -566,11 +628,11 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
           width: 22,
           height: 22,
           decoration: BoxDecoration(
-            color: selected ? _accent : const Color(0x3818181B),
+            color: selected ? _accent : Color(0x3818181B),
             shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xEBFFFFFF), width: 1.5),
+            border: Border.all(color: Color(0xEBFFFFFF), width: 1.5),
           ),
-          child: selected ? const Icon(AIcons.checked, size: 13, color: Colors.white) : null,
+          child: selected ? Icon(AIcons.checked, size: 13, color: Colors.white) : null,
         ),
       ),
     );
@@ -579,11 +641,11 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
   Widget _buildVideoFeed(BuildContext context, List<AvesEntry> entries) {
     if (entries.isEmpty) {
       return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 80),
+        padding: EdgeInsets.symmetric(vertical: 80),
         child: Center(
           child: Text(
             context.l10n.collectionEmptyVideos,
-            style: const TextStyle(color: _muted, fontSize: 14),
+            style: TextStyle(color: _muted, fontSize: 14),
           ),
         ),
       );
@@ -592,16 +654,16 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
     for (var i = 0; i < entries.length; i += 2) {
       rows.add(
         Padding(
-          padding: const EdgeInsets.only(bottom: 20),
+          padding: EdgeInsets.only(bottom: 20),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: _buildVideoCard(context, entries[i])),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: i + 1 < entries.length
                     ? _buildVideoCard(context, entries[i + 1])
-                    : const SizedBox(),
+                    : SizedBox(),
               ),
             ],
           ),
@@ -609,11 +671,11 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       );
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(bottom: 16),
             child: Text(
               '视频',
@@ -650,7 +712,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                     devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                     fit: BoxFit.cover,
                   ),
-                  const Center(
+                  Center(
                     child: DecoratedBox(
                       decoration: BoxDecoration(color: Color(0x6B18181B), shape: BoxShape.circle),
                       child: SizedBox(
@@ -664,14 +726,14 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                     right: 6,
                     bottom: 6,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
-                        color: const Color(0xB818181B),
+                        color: Color(0xB818181B),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         entry.durationText,
-                        style: const TextStyle(color: Colors.white, fontSize: 11, height: 1.5),
+                        style: TextStyle(color: Colors.white, fontSize: 11, height: 1.5),
                       ),
                     ),
                   ),
@@ -691,19 +753,19 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.45),
+            style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.45),
           ),
-          const SizedBox(height: 3),
+          SizedBox(height: 3),
           Text(
             date == null ? entry.durationText : '${_date(date)} · ${entry.durationText}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: _muted, fontSize: 11, height: 1.45),
+            style: TextStyle(color: _muted, fontSize: 11, height: 1.45),
           ),
         ],
       ),
@@ -717,7 +779,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       padding: EdgeInsets.only(top: 5, bottom: math.max(34.0, bottom)),
       decoration: BoxDecoration(
         color: _bg.withValues(alpha: 0.9),
-        border: const Border(top: BorderSide(color: _line, width: 0.5)),
+        border: Border(top: BorderSide(color: _line, width: 0.5)),
       ),
       child: Row(
         children: [
@@ -729,7 +791,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
             active: false,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
-                settings: const RouteSettings(name: RedesignAlbumsPage.routeName),
+                settings: RouteSettings(name: RedesignAlbumsPage.routeName),
                 builder: (_) => RedesignAlbumsPage(source: widget.source),
               ),
             ),
@@ -741,7 +803,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
             active: false,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
-                settings: const RouteSettings(name: RedesignSettingsPage.routeName),
+                settings: RouteSettings(name: RedesignSettingsPage.routeName),
                 builder: (_) => RedesignSettingsPage(source: widget.source),
               ),
             ),
@@ -766,7 +828,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 23, color: color),
-            const SizedBox(height: 3),
+            SizedBox(height: 3),
             Text(
               label,
               maxLines: 1,
@@ -787,37 +849,37 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       padding: EdgeInsets.fromLTRB(20, 0, 20, math.max(34.0, bottom)),
       decoration: BoxDecoration(
         color: _bg.withValues(alpha: 0.96),
-        border: const Border(top: BorderSide(color: _line, width: 0.5)),
+        border: Border(top: BorderSide(color: _line, width: 0.5)),
       ),
       child: Row(
         children: [
           Text(
             '已选 ${_selected.length} 项',
-            style: const TextStyle(color: _text, fontSize: 14, height: 1),
+            style: TextStyle(color: _text, fontSize: 14, height: 1),
           ),
-          const Spacer(),
+          Spacer(),
           TextButton(
             onPressed: _selectAll,
             style: TextButton.styleFrom(
               foregroundColor: _accent,
-              minimumSize: const Size(44, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              textStyle: const TextStyle(fontSize: 14),
+              minimumSize: Size(44, 44),
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              textStyle: TextStyle(fontSize: 14),
             ),
-            child: const Text('全选'),
+            child: Text('全选'),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           ElevatedButton(
             onPressed: _selected.isEmpty ? null : _showBatchActions,
             style: ElevatedButton.styleFrom(
-              backgroundColor: _text,
-              foregroundColor: Colors.white,
-              minimumSize: const Size(76, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 18),
+              backgroundColor: RedesignTheme.palette.action,
+              foregroundColor: RedesignTheme.palette.onAction,
+              minimumSize: Size(76, 44),
+              padding: EdgeInsets.symmetric(horizontal: 18),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              textStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
             ),
-            child: const Text('编辑'),
+            child: Text('编辑'),
           ),
         ],
       ),
@@ -829,6 +891,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       _selecting = !_selecting;
       if (!_selecting) _selected.clear();
     });
+    widget.onSelectionModeChanged?.call(_selecting);
   }
 
   void _onEntryTap(AvesEntry entry) {
@@ -846,6 +909,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       _selecting = true;
       _selected.add(entry);
     });
+    widget.onSelectionModeChanged?.call(true);
   }
 
   void _selectAll() {
@@ -861,7 +925,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
     if (entries.isEmpty) return;
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
-        settings: const RouteSettings(name: BatchPage.routeName),
+        settings: RouteSettings(name: BatchPage.routeName),
         builder: (_) => BatchPage(entries: entries, source: widget.source),
       ),
     );
@@ -870,6 +934,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       _selected.clear();
       _selecting = false;
     });
+    widget.onSelectionModeChanged?.call(false);
   }
 
   void _toggleMediaMenu() {
@@ -893,7 +958,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _hideMediaMenu,
-                child: const SizedBox(),
+                child: SizedBox(),
               ),
             ),
             Positioned(
@@ -903,12 +968,12 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
                 color: Colors.transparent,
                 child: Container(
                   width: width,
-                  padding: const EdgeInsets.all(6),
+                  padding: EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: _surface,
                     border: Border.all(color: _line),
                     borderRadius: BorderRadius.circular(12),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(color: Color(0x0A18181B), blurRadius: 4, offset: Offset(0, 2)),
                       BoxShadow(color: Color(0x1F18181B), blurRadius: 36, offset: Offset(0, 16)),
                     ],
@@ -942,7 +1007,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
       borderRadius: BorderRadius.circular(8),
       child: Container(
         height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           color: active ? _accentSoft : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
@@ -952,18 +1017,18 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
             SizedBox(
               width: 16,
               height: 16,
-              child: active ? const Icon(AIcons.checked, size: 16, color: _accent) : null,
+              child: active ? Icon(AIcons.checked, size: 16, color: _accent) : null,
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500),
+                style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500),
               ),
             ),
             Text(
               _formatCount(count),
-              style: const TextStyle(color: _muted, fontSize: 11, height: 1.4),
+              style: TextStyle(color: _muted, fontSize: 11, height: 1.4),
             ),
           ],
         ),
@@ -1025,7 +1090,7 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
   void _openViewer(AvesEntry entry) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        settings: const RouteSettings(name: RedesignViewerPage.routeName),
+        settings: RouteSettings(name: RedesignViewerPage.routeName),
         builder: (_) => RedesignViewerPage(entry: entry, source: widget.source),
       ),
     );
@@ -1036,11 +1101,30 @@ class _RedesignHomePageState extends State<RedesignHomePage> {
     if (!mounted || config?.isComplete == true) return;
     await Navigator.of(context).push<AmapConfig>(
       MaterialPageRoute(
-        settings: const RouteSettings(name: 'amap/config'),
+        settings: RouteSettings(name: 'amap/config'),
         builder: (_) => AmapConfigPage(initialConfig: config),
       ),
     );
   }
+}
+
+class _HomeHeaderDelegate({required final Widget child}) extends SliverPersistentHeaderDelegate {
+  @override
+  double get minExtent => 206;
+
+  @override
+  double get maxExtent => 206;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return ColoredBox(
+      color: RedesignTheme.palette.bg,
+      child: child,
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant _HomeHeaderDelegate oldDelegate) => oldDelegate.child != child;
 }
 
 enum _MediaScope { all, photos, videos }

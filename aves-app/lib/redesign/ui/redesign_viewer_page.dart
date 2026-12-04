@@ -7,12 +7,13 @@ import 'package:aves/model/entry/extensions/metadata_edition.dart';
 import 'package:aves/model/entry/extensions/props.dart';
 import 'package:aves/model/source/collection_source.dart';
 import 'package:aves/redesign/camera/camera_metadata.dart';
+import 'package:aves/redesign/theme/redesign_theme.dart';
 import 'package:aves/redesign/ui/batch_camera_page.dart';
 import 'package:aves/services/common/services.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const RedesignViewerPage({
+class RedesignViewerPage({
   super.key,
   required final AvesEntry entry,
   required final CollectionSource source,
@@ -24,13 +25,13 @@ class const RedesignViewerPage({
 }
 
 class _RedesignViewerPageState extends State<RedesignViewerPage> {
-  static const _bg = Color(0xFFFAFAF9);
-  static const _surface = Color(0xFFFFFFFF);
-  static const _surface2 = Color(0xFFF4F4F2);
-  static const _text = Color(0xFF18181B);
-  static const _muted = Color(0xFF6B6B73);
-  static const _line = Color(0xFFE4E4E7);
-  static const _accent = Color(0xFF2563EB);
+  static Color get _bg => RedesignTheme.palette.bg;
+  static Color get _surface => RedesignTheme.palette.surface;
+  static Color get _surface2 => RedesignTheme.palette.surface2;
+  static Color get _text => RedesignTheme.palette.text;
+  static Color get _muted => RedesignTheme.palette.muted;
+  static Color get _line => RedesignTheme.palette.line;
+  static Color get _accent => RedesignTheme.palette.accent;
 
   late AvesEntry _entry;
 
@@ -52,17 +53,17 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
             _buildNav(context, date),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 32),
                 children: [
                   _buildPhoto(context),
                   _buildCaption(context, date),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
                   _buildLocationCard(context),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
                   _buildCameraCard(context),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   _buildFileLine(),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
                   _buildNote(context),
                 ],
               ),
@@ -83,7 +84,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
             width: 64,
             child: IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(AIcons.previous),
+              icon: Icon(AIcons.previous),
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             ),
           ),
@@ -93,7 +94,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: _muted, fontSize: 15, fontWeight: FontWeight.w500, height: 1.2),
+              style: TextStyle(color: _muted, fontSize: 15, fontWeight: FontWeight.w500, height: 1.2),
             ),
           ),
           SizedBox(
@@ -126,11 +127,11 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
               fit: BoxFit.cover,
               errorBuilder: (context, error, stack) => ColoredBox(
                 color: _surface2,
-                child: Icon(AIcons.image, size: 38, color: const Color(0xFF97979F)),
+                child: Icon(AIcons.image, size: 38, color: Color(0xFF97979F)),
               ),
             ),
             if (_entry.isVideo)
-              const Center(
+              Center(
                 child: DecoratedBox(
                   decoration: BoxDecoration(color: Color(0x6B18181B), shape: BoxShape.circle),
                   child: SizedBox(
@@ -148,7 +149,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
 
   Widget _buildCaption(BuildContext context, DateTime? date) {
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
+      padding: EdgeInsets.only(top: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -156,7 +157,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
             _entry.bestTitle ?? '',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               color: _text,
               fontSize: 20,
               fontWeight: FontWeight.w600,
@@ -164,10 +165,10 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
               letterSpacing: -0.2,
             ),
           ),
-          const SizedBox(height: 5),
+          SizedBox(height: 5),
           Text(
             date == null ? '未标注时间' : _formatFullDate(date),
-            style: const TextStyle(color: _muted, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _muted, fontSize: 12, height: 1.5),
           ),
         ],
       ),
@@ -180,12 +181,12 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
     final place = address?.place;
     final sub = address?.adminArea;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: _surface,
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
       ),
       child: Row(
         children: [
@@ -197,7 +198,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
               child: CustomPaint(painter: _MiniMapPainter(location != null)),
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,22 +207,22 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
                   place == null ? '未标注位置' : '${place}${sub == null ? '' : ' · $sub'}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
+                  style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   location == null
                       ? '照片中没有 GPS 信息'
                       : '${location.latitude.toStringAsFixed(4)}° N, ${location.longitude.toStringAsFixed(4)}° E',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _muted, fontSize: 11, height: 1.4),
+                  style: TextStyle(color: _muted, fontSize: 11, height: 1.4),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          const Text('精确到街道', style: TextStyle(color: _muted, fontSize: 11)),
+          SizedBox(width: 8),
+          Text('精确到街道', style: TextStyle(color: _muted, fontSize: 11)),
         ],
       ),
     );
@@ -234,22 +235,22 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
         color: _surface,
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
                 Container(
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(color: _surface2, borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(AIcons.cameraAlbum, size: 20, color: _muted),
+                  child: Icon(AIcons.cameraAlbum, size: 20, color: _muted),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,25 +259,25 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
                         name.isEmpty ? '相机信息' : name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
+                        style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
                       ),
-                      const SizedBox(height: 2),
+                      SizedBox(height: 2),
                       Text(
                         '${_entry.mimeType} · ${_entry.width} × ${_entry.height}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _muted, fontSize: 12, height: 1.4),
+                        style: TextStyle(color: _muted, fontSize: 12, height: 1.4),
                       ),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  padding: EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                   decoration: BoxDecoration(
                     border: Border.all(color: _line),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: const Text(
+                  child: Text(
                     'EXIF',
                     style: TextStyle(color: _muted, fontSize: 10, letterSpacing: 0.6, height: 1.5),
                   ),
@@ -285,7 +286,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
             ),
           ),
           Container(
-            decoration: const BoxDecoration(border: Border(top: BorderSide(color: _line))),
+            decoration: BoxDecoration(border: Border(top: BorderSide(color: _line))),
             child: Row(
               children: [
                 _exifItem('—', '焦距'),
@@ -303,13 +304,13 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
   Widget _exifItem(String value, String label) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.fromLTRB(8, 12, 8, 13),
-        decoration: const BoxDecoration(border: Border(left: BorderSide(color: _line, width: 0.5))),
+        padding: EdgeInsets.fromLTRB(8, 12, 8, 13),
+        decoration: BoxDecoration(border: Border(left: BorderSide(color: _line, width: 0.5))),
         child: Column(
           children: [
-            Text(value, style: const TextStyle(color: _text, fontSize: 15, fontWeight: FontWeight.w500, height: 1.3)),
-            const SizedBox(height: 3),
-            Text(label, style: const TextStyle(color: _muted, fontSize: 11, height: 1.3)),
+            Text(value, style: TextStyle(color: _text, fontSize: 15, fontWeight: FontWeight.w500, height: 1.3)),
+            SizedBox(height: 3),
+            Text(label, style: TextStyle(color: _muted, fontSize: 11, height: 1.3)),
           ],
         ),
       ),
@@ -323,15 +324,15 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
       children: [
         Text(
           '${_entry.width} × ${_entry.height} · $size',
-          style: const TextStyle(color: _muted, fontSize: 11),
+          style: TextStyle(color: _muted, fontSize: 11),
         ),
-        const Spacer(),
+        Spacer(),
         Flexible(
           child: Text(
             name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: _muted, fontSize: 11, letterSpacing: 0.2),
+            style: TextStyle(color: _muted, fontSize: 11, letterSpacing: 0.2),
           ),
         ),
       ],
@@ -339,7 +340,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
   }
 
   Widget _buildNote(BuildContext context) {
-    return const Row(
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
@@ -364,7 +365,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
       padding: EdgeInsets.only(top: 5, bottom: bottom > 34 ? bottom : 34),
       decoration: BoxDecoration(
         color: _bg.withValues(alpha: 0.9),
-        border: const Border(top: BorderSide(color: _line, width: 0.5)),
+        border: Border(top: BorderSide(color: _line, width: 0.5)),
       ),
       child: Row(
         children: [
@@ -372,7 +373,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
           _action(AIcons.info, '信息', () {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
-              ..showSnackBar(const SnackBar(content: Text('位置、时间与相机信息读取自 EXIF'), behavior: SnackBarBehavior.floating));
+              ..showSnackBar(SnackBar(content: Text('位置、时间与相机信息读取自 EXIF'), behavior: SnackBarBehavior.floating));
           }),
           _action(AIcons.edit, '编辑', _editCamera),
         ],
@@ -388,8 +389,8 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 22, color: _text),
-            const SizedBox(height: 3),
-            Text(label, style: const TextStyle(color: _text, fontSize: 10, height: 1.2)),
+            SizedBox(height: 3),
+            Text(label, style: TextStyle(color: _text, fontSize: 10, height: 1.2)),
           ],
         ),
       ),
@@ -409,7 +410,7 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
   Future<void> _editCamera() async {
     final camera = await Navigator.of(context).push<CameraMetadata>(
       MaterialPageRoute(
-        settings: const RouteSettings(name: BatchCameraPage.routeName),
+        settings: RouteSettings(name: BatchCameraPage.routeName),
         builder: (_) => BatchCameraPage(entryCount: 1),
       ),
     );
@@ -434,11 +435,11 @@ class _RedesignViewerPageState extends State<RedesignViewerPage> {
   }
 }
 
-class const _MiniMapPainter(final bool hasLocation) extends CustomPainter {
+class _MiniMapPainter(final bool hasLocation) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    canvas.drawRect(rect, Paint()..color = const Color(0xFFF1F0EA));
+    canvas.drawRect(rect, Paint()..color = Color(0xFFF1F0EA));
     final park = Path()
       ..moveTo(0, size.height * 0.7)
       ..lineTo(size.width * 0.42, size.height * 0.45)
@@ -446,7 +447,7 @@ class const _MiniMapPainter(final bool hasLocation) extends CustomPainter {
       ..lineTo(size.width, size.height)
       ..lineTo(0, size.height)
       ..close();
-    canvas.drawPath(park, Paint()..color = const Color(0xFFDDE7DC));
+    canvas.drawPath(park, Paint()..color = Color(0xFFDDE7DC));
     final road = Paint()
       ..color = Colors.white
       ..style = PaintingStyle.stroke
@@ -455,7 +456,7 @@ class const _MiniMapPainter(final bool hasLocation) extends CustomPainter {
     canvas.drawLine(Offset(size.width * 0.2, 0), Offset(size.width * 0.6, size.height), road);
     if (hasLocation) {
       final center = Offset(size.width * 0.57, size.height * 0.54);
-      canvas.drawCircle(center, 5, Paint()..color = const Color(0xFF2563EB));
+      canvas.drawCircle(center, 5, Paint()..color = RedesignTheme.palette.accent);
       canvas.drawCircle(center, 1.8, Paint()..color = Colors.white);
     }
   }

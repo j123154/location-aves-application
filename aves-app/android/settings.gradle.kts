@@ -10,6 +10,12 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
+        // GitHub-hosted runners share public IPs, and Maven Central /
+        // plugins.gradle.org can answer 429 Too Many Requests. Prefer
+        // mirrors first, then fall back to the upstream repositories.
+        maven("https://maven.aliyun.com/repository/google")
+        maven("https://maven.aliyun.com/repository/central")
+        maven("https://maven.aliyun.com/repository/gradle-plugin")
         google()
         mavenCentral()
         gradlePluginPortal()

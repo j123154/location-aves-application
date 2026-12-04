@@ -1,10 +1,11 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, prefer_const_declarations, unnecessary_brace_in_string_interps
 import 'package:aves/model/entry/entry.dart';
 import 'package:aves/model/metadata/date_modifier.dart';
+import 'package:aves/redesign/theme/redesign_theme.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const BatchTimePage({
+class BatchTimePage({
   super.key,
   required final AvesEntry entry,
   required final int entryCount,
@@ -16,12 +17,14 @@ class const BatchTimePage({
 }
 
 class _BatchTimePageState extends State<BatchTimePage> {
-  static const _bg = Color(0xFFFAFAF9);
-  static const _surface = Color(0xFFFFFFFF);
-  static const _surface2 = Color(0xFFF4F4F2);
-  static const _text = Color(0xFF18181B);
-  static const _muted = Color(0xFF6B6B73);
-  static const _line = Color(0xFFE4E4E7);
+  static Color get _bg => RedesignTheme.palette.bg;
+  static Color get _surface => RedesignTheme.palette.surface;
+  static Color get _surface2 => RedesignTheme.palette.surface2;
+  static Color get _text => RedesignTheme.palette.text;
+  static Color get _muted => RedesignTheme.palette.muted;
+  static Color get _line => RedesignTheme.palette.line;
+  static Color get _accent => RedesignTheme.palette.accent;
+  static Color get _accentSoft => RedesignTheme.palette.accentSoft;
 
   late DateTime _date;
   _TimeMode _mode = _TimeMode.unified;
@@ -71,18 +74,18 @@ class _BatchTimePageState extends State<BatchTimePage> {
             _buildNav(context),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
                 children: [
                   _buildModeSwitch(),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   if (_mode == _TimeMode.unified) _buildUnifiedPicker() else _buildShiftCard(),
                   _buildReference(),
                   _buildSectionHead('时区', '自动读取'),
                   _buildTimezone(),
                   _buildSectionHead('写入选项', ''),
                   _buildWriteOptions(),
-                  const SizedBox(height: 16),
-                  const Row(
+                  SizedBox(height: 16),
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
@@ -117,11 +120,11 @@ class _BatchTimePageState extends State<BatchTimePage> {
             width: 64,
             child: IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(AIcons.previous),
+              icon: Icon(AIcons.previous),
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             ),
           ),
-          const Expanded(
+          Expanded(
             child: Text(
               '拍摄时间',
               textAlign: TextAlign.center,
@@ -136,11 +139,11 @@ class _BatchTimePageState extends State<BatchTimePage> {
               onPressed: _clear,
               style: TextButton.styleFrom(
                 foregroundColor: _muted,
-                minimumSize: const Size(44, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+                minimumSize: Size(44, 44),
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                textStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
               ),
-              child: const Text('清除'),
+              child: Text('清除'),
             ),
           ),
         ],
@@ -150,7 +153,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
 
   Widget _buildModeSwitch() {
     return Container(
-      padding: const EdgeInsets.all(3),
+      padding: EdgeInsets.all(3),
       decoration: BoxDecoration(color: _surface2, borderRadius: BorderRadius.circular(10)),
       child: Row(
         children: [
@@ -172,7 +175,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
           decoration: BoxDecoration(
             color: active ? _surface : Colors.transparent,
             borderRadius: BorderRadius.circular(7),
-            boxShadow: active ? const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))] : null,
+            boxShadow: active ? [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))] : null,
           ),
           child: Text(
             label,
@@ -192,13 +195,13 @@ class _BatchTimePageState extends State<BatchTimePage> {
     return Column(
       children: [
         Container(
-          margin: const EdgeInsets.only(top: 16),
-          padding: const EdgeInsets.fromLTRB(6, 12, 6, 4),
+          margin: EdgeInsets.only(top: 16),
+          padding: EdgeInsets.fromLTRB(6, 12, 6, 4),
           decoration: BoxDecoration(
             color: _surface,
             border: Border.all(color: _line),
             borderRadius: BorderRadius.circular(10),
-            boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+            boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
           ),
           child: Column(
             children: [
@@ -211,7 +214,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
                   _label('分', flex: 90),
                 ],
               ),
-              const SizedBox(height: 2),
+              SizedBox(height: 2),
               SizedBox(
                 height: 170,
                 child: Stack(
@@ -221,7 +224,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
                       right: 4,
                       top: 68,
                       height: 34,
-                      child: const DecoratedBox(
+                      child: DecoratedBox(
                         decoration: BoxDecoration(
                           border: Border(
                             top: BorderSide(color: _line),
@@ -288,13 +291,13 @@ class _BatchTimePageState extends State<BatchTimePage> {
               ),
               Container(
                 width: double.infinity,
-                margin: const EdgeInsets.only(top: 6, left: 4, right: 4),
-                padding: const EdgeInsets.only(top: 12),
-                decoration: const BoxDecoration(border: Border(top: BorderSide(color: _line))),
+                margin: EdgeInsets.only(top: 6, left: 4, right: 4),
+                padding: EdgeInsets.only(top: 12),
+                decoration: BoxDecoration(border: Border(top: BorderSide(color: _line))),
                 child: Text(
                   '${widget.entryCount} 张照片将使用同一拍摄时间',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: _muted, fontSize: 11, height: 1.5),
+                  style: TextStyle(color: _muted, fontSize: 11, height: 1.5),
                 ),
               ),
             ],
@@ -310,7 +313,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: const TextStyle(color: _muted, fontSize: 11, height: 1.4),
+        style: TextStyle(color: _muted, fontSize: 11, height: 1.4),
       ),
     );
   }
@@ -329,7 +332,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
         itemExtent: 34,
         diameterRatio: 1.9,
         perspective: 0.003,
-        physics: const FixedExtentScrollPhysics(),
+        physics: FixedExtentScrollPhysics(),
         onSelectedItemChanged: onChanged,
         childDelegate: ListWheelChildBuilderDelegate(
           childCount: values.length,
@@ -360,44 +363,44 @@ class _BatchTimePageState extends State<BatchTimePage> {
     final minutes = (abs % 3600) ~/ 60;
     final sign = _shiftSeconds < 0 ? '-' : '+';
     return Container(
-      margin: const EdgeInsets.only(top: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      margin: EdgeInsets.only(top: 16),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       decoration: BoxDecoration(
         color: _surface,
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
       ),
       child: Column(
         children: [
           RichText(
             text: TextSpan(
-              style: const TextStyle(color: _text, height: 1),
+              style: TextStyle(color: _text, height: 1),
               children: [
-                TextSpan(text: sign, style: const TextStyle(color: _muted, fontSize: 20, fontWeight: FontWeight.w500)),
-                TextSpan(text: ' $days ', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w600, letterSpacing: -0.8)),
-                const TextSpan(text: '天 ', style: TextStyle(color: _muted, fontSize: 13)),
+                TextSpan(text: sign, style: TextStyle(color: _muted, fontSize: 20, fontWeight: FontWeight.w500)),
+                TextSpan(text: ' $days ', style: TextStyle(fontSize: 40, fontWeight: FontWeight.w600, letterSpacing: -0.8)),
+                TextSpan(text: '天 ', style: TextStyle(color: _muted, fontSize: 13)),
                 TextSpan(
                   text: '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}',
-                  style: const TextStyle(color: _muted, fontSize: 20, fontWeight: FontWeight.w500),
+                  style: TextStyle(color: _muted, fontSize: 20, fontWeight: FontWeight.w500),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          const Text(
+          SizedBox(height: 12),
+          Text(
             '在每张照片的原始时间上平移\n照片之间的间隔保持不变',
             textAlign: TextAlign.center,
             style: TextStyle(color: _muted, fontSize: 12, height: 1.6),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _stepButton('- 1 天', () => setState(() => _shiftSeconds -= 86400)),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               _stepButton('+ 1 小时', () => setState(() => _shiftSeconds += 3600)),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               _stepButton('+ 1 天', () => setState(() => _shiftSeconds += 86400)),
             ],
           ),
@@ -410,15 +413,15 @@ class _BatchTimePageState extends State<BatchTimePage> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 44, minWidth: 58),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        constraints: BoxConstraints(minHeight: 44, minWidth: 58),
+        padding: EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: _surface,
           border: Border.all(color: _line),
           borderRadius: BorderRadius.circular(999),
         ),
-        child: Text(label, style: const TextStyle(color: _text, fontSize: 12)),
+        child: Text(label, style: TextStyle(color: _text, fontSize: 12)),
       ),
     );
   }
@@ -426,32 +429,32 @@ class _BatchTimePageState extends State<BatchTimePage> {
   Widget _buildReference() {
     final date = widget.entry.bestDate;
     return Container(
-      margin: const EdgeInsets.only(top: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      margin: EdgeInsets.only(top: 16),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: _surface,
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
       ),
       child: Row(
         children: [
           Container(
             width: 38,
             height: 38,
-            decoration: BoxDecoration(color: const Color(0xFFEEF4FF), borderRadius: BorderRadius.circular(8)),
-            child: const Icon(AIcons.date, size: 20, color: Color(0xFF2563EB)),
+            decoration: BoxDecoration(color: _accentSoft, borderRadius: BorderRadius.circular(8)),
+            child: Icon(AIcons.date, size: 20, color: _accent),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('参考第一张照片', style: TextStyle(color: _text, fontSize: 12, height: 1.4)),
-                const SizedBox(height: 2),
+                Text('参考第一张照片', style: TextStyle(color: _text, fontSize: 12, height: 1.4)),
+                SizedBox(height: 2),
                 Text(
                   date == null ? '无时间' : _formatDateTime(date),
-                  style: const TextStyle(color: _muted, fontSize: 12, height: 1.4),
+                  style: TextStyle(color: _muted, fontSize: 12, height: 1.4),
                 ),
               ],
             ),
@@ -459,12 +462,12 @@ class _BatchTimePageState extends State<BatchTimePage> {
           TextButton(
             onPressed: date == null ? null : () => _useReference(date),
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF2563EB),
-              minimumSize: const Size(44, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              textStyle: const TextStyle(fontSize: 12),
+              foregroundColor: _accent,
+              minimumSize: Size(44, 44),
+              padding: EdgeInsets.symmetric(horizontal: 8),
+              textStyle: TextStyle(fontSize: 12),
             ),
-            child: const Text('使用'),
+            child: Text('使用'),
           ),
         ],
       ),
@@ -473,12 +476,12 @@ class _BatchTimePageState extends State<BatchTimePage> {
 
   Widget _buildSectionHead(String title, String meta) {
     return Padding(
-      padding: const EdgeInsets.only(top: 32, bottom: 12),
+      padding: EdgeInsets.only(top: 32, bottom: 12),
       child: Row(
         children: [
-          Text(title, style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
-          const Spacer(),
-          if (meta.isNotEmpty) Text(meta, style: const TextStyle(color: _muted, fontSize: 12)),
+          Text(title, style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
+          Spacer(),
+          if (meta.isNotEmpty) Text(meta, style: TextStyle(color: _muted, fontSize: 12)),
         ],
       ),
     );
@@ -491,7 +494,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
     final minutes = offset.inMinutes.abs() % 60;
     final zone = '${sign}${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: _surface,
         border: Border.all(color: _line),
@@ -499,7 +502,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
       ),
       child: Row(
         children: [
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -509,7 +512,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
               ],
             ),
           ),
-          Text('UTC$zone', style: const TextStyle(color: _muted, fontSize: 12)),
+          Text('UTC$zone', style: TextStyle(color: _muted, fontSize: 12)),
         ],
       ),
     );
@@ -517,7 +520,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
 
   Widget _buildWriteOptions() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: _surface,
         border: Border.all(color: _line),
@@ -525,7 +528,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
       ),
       child: Row(
         children: [
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -547,26 +550,26 @@ class _BatchTimePageState extends State<BatchTimePage> {
       padding: EdgeInsets.fromLTRB(20, 12, 20, 12 + (bottom > 34 ? bottom : 34)),
       decoration: BoxDecoration(
         color: _bg.withValues(alpha: 0.96),
-        border: const Border(top: BorderSide(color: _line, width: 0.5)),
+        border: Border(top: BorderSide(color: _line, width: 0.5)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('将应用到所选照片', style: TextStyle(color: _muted, fontSize: 11, height: 1.4)),
-          const SizedBox(height: 10),
+          Text('将应用到所选照片', style: TextStyle(color: _muted, fontSize: 11, height: 1.4)),
+          SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
             height: 52,
             child: ElevatedButton(
               onPressed: _save,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _text,
-                foregroundColor: Colors.white,
+                backgroundColor: RedesignTheme.palette.action,
+                foregroundColor: RedesignTheme.palette.onAction,
                 elevation: 0,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                textStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
-              child: const Text('保存时间'),
+              child: Text('保存时间'),
             ),
           ),
         ],
@@ -604,7 +607,7 @@ class _BatchTimePageState extends State<BatchTimePage> {
   void _save() {
     final modifier = _mode == _TimeMode.unified
         ? DateModifier.setCustom(
-            fields: const {},
+            fields: {},
             date: _date,
             timeZoneOffsetMinutes: _date.timeZoneOffset.inMinutes,
           )

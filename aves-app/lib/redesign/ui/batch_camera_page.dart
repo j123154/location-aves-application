@@ -2,10 +2,11 @@
 import 'package:aves/redesign/camera/camera_brands.dart';
 import 'package:aves/redesign/camera/camera_history_store.dart';
 import 'package:aves/redesign/camera/camera_metadata.dart';
+import 'package:aves/redesign/theme/redesign_theme.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const BatchCameraPage({super.key, required final int entryCount}) extends StatefulWidget {
+class BatchCameraPage({super.key, required final int entryCount}) extends StatefulWidget {
   static const routeName = '/redesign/batch/camera';
 
   @override
@@ -13,14 +14,14 @@ class const BatchCameraPage({super.key, required final int entryCount}) extends 
 }
 
 class _BatchCameraPageState extends State<BatchCameraPage> {
-  static const _bg = Color(0xFFFAFAF9);
-  static const _surface = Color(0xFFFFFFFF);
-  static const _text = Color(0xFF18181B);
-  static const _muted = Color(0xFF6B6B73);
-  static const _faint = Color(0xFF97979F);
-  static const _line = Color(0xFFE4E4E7);
-  static const _accent = Color(0xFF2563EB);
-  static const _accentSoft = Color(0xFFEEF4FF);
+  static Color get _bg => RedesignTheme.palette.bg;
+  static Color get _surface => RedesignTheme.palette.surface;
+  static Color get _text => RedesignTheme.palette.text;
+  static Color get _muted => RedesignTheme.palette.muted;
+  static Color get _faint => RedesignTheme.palette.faint;
+  static Color get _line => RedesignTheme.palette.line;
+  static Color get _accent => RedesignTheme.palette.accent;
+  static Color get _accentSoft => RedesignTheme.palette.accentSoft;
 
   final CameraHistoryStore _historyStore = CameraHistoryStore();
   final _modelController = TextEditingController(text: 'iPhone 15 Pro');
@@ -63,9 +64,9 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
             _buildNav(context),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
                 children: [
-                  const Row(
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
@@ -81,19 +82,19 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   if (_history != null) _buildHistorySection(),
                   _buildBrandSection(),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   _buildModelField(),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   _buildParamsSection(),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   _buildLensField(),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   _buildXmpSection(),
-                  const SizedBox(height: 16),
-                  const Row(
+                  SizedBox(height: 16),
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
@@ -128,11 +129,11 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
             width: 64,
             child: IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(AIcons.previous),
+              icon: Icon(AIcons.previous),
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             ),
           ),
-          const Expanded(
+          Expanded(
             child: Text(
               '相机信息',
               textAlign: TextAlign.center,
@@ -147,11 +148,11 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
               onPressed: _clear,
               style: TextButton.styleFrom(
                 foregroundColor: _muted,
-                minimumSize: const Size(44, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+                minimumSize: Size(44, 44),
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                textStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
               ),
-              child: const Text('清除'),
+              child: Text('清除'),
             ),
           ),
         ],
@@ -162,29 +163,29 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
   Widget _buildHistorySection() {
     final history = _history!;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Text('历史记录', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
-              const Spacer(),
-              const Text('仅保留最后一次', style: TextStyle(color: _muted, fontSize: 12)),
+              Text('历史记录', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
+              Spacer(),
+              Text('仅保留最后一次', style: TextStyle(color: _muted, fontSize: 12)),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           InkWell(
             onTap: () => _fillHistory(history),
             borderRadius: BorderRadius.circular(10),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 68),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              constraints: BoxConstraints(minHeight: 68),
+              padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: _surface,
                 border: Border.all(color: _line),
                 borderRadius: BorderRadius.circular(10),
-                boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+                boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
               ),
               child: Row(
                 children: [
@@ -195,9 +196,9 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
                       color: _accentSoft,
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Icon(AIcons.cameraAlbum, size: 18, color: _accent),
+                    child: Icon(AIcons.cameraAlbum, size: 18, color: _accent),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,20 +207,20 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
                           '${history.brand} ${history.model}'.trim(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
+                          style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
                         ),
-                        const SizedBox(height: 2),
+                        SizedBox(height: 2),
                         Text(
                           history.summary.isEmpty ? '已保存的相机信息' : history.summary,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: _muted, fontSize: 11, height: 1.4),
+                          style: TextStyle(color: _muted, fontSize: 11, height: 1.4),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  const Text('填入', style: TextStyle(color: _accent, fontSize: 12, fontWeight: FontWeight.w500)),
+                  SizedBox(width: 12),
+                  Text('填入', style: TextStyle(color: _accent, fontSize: 12, fontWeight: FontWeight.w500)),
                 ],
               ),
             ),
@@ -235,12 +236,12 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
       children: [
         Row(
           children: [
-            const Text('手机品牌', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
-            const Spacer(),
-            const Text('必填', style: TextStyle(color: _muted, fontSize: 12)),
+            Text('手机品牌', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
+            Spacer(),
+            Text('必填', style: TextStyle(color: _muted, fontSize: 12)),
           ],
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
             final width = (constraints.maxWidth - 8 * 3) / 4;
@@ -265,7 +266,7 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
       child: Container(
         width: width,
         height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+        padding: EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: selected ? _accentSoft : _surface,
           border: Border.all(color: selected ? _accent : _line),
@@ -288,8 +289,8 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
               ),
             ),
             if (selected) ...[
-              const SizedBox(width: 3),
-              const Icon(AIcons.checked, size: 13, color: _accent),
+              SizedBox(width: 3),
+              Icon(AIcons.checked, size: 13, color: _accent),
             ],
           ],
         ),
@@ -301,13 +302,13 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('机型', style: TextStyle(color: _muted, fontSize: 12, height: 1.4)),
-        const SizedBox(height: 6),
+        Text('机型', style: TextStyle(color: _muted, fontSize: 12, height: 1.4)),
+        SizedBox(height: 6),
         SizedBox(
           height: 50,
           child: TextField(
             controller: _modelController,
-            style: const TextStyle(color: _text, fontSize: 14),
+            style: TextStyle(color: _text, fontSize: 14),
             decoration: _inputDecoration(hint: '例如 OnePlus 13'),
           ),
         ),
@@ -321,31 +322,31 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
       children: [
         Row(
           children: [
-            const Text('拍摄参数', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
-            const Spacer(),
-            const Text('可选', style: TextStyle(color: _muted, fontSize: 12)),
+            Text('拍摄参数', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
+            Spacer(),
+            Text('可选', style: TextStyle(color: _muted, fontSize: 12)),
           ],
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         Container(
           decoration: BoxDecoration(
             color: _surface,
             border: Border.all(color: _line),
             borderRadius: BorderRadius.circular(10),
-            boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+            boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
             children: [
               Row(
                 children: [
-                  Expanded(child: _buildParamCell('光圈', _apertureController, border: const Border(right: BorderSide(color: _line), bottom: BorderSide(color: _line)))),
-                  Expanded(child: _buildParamCell('快门', _shutterController, border: const Border(bottom: BorderSide(color: _line)))),
+                  Expanded(child: _buildParamCell('光圈', _apertureController, border: Border(right: BorderSide(color: _line), bottom: BorderSide(color: _line)))),
+                  Expanded(child: _buildParamCell('快门', _shutterController, border: Border(bottom: BorderSide(color: _line)))),
                 ],
               ),
               Row(
                 children: [
-                  Expanded(child: _buildParamCell('感光度', _isoController, border: const Border(right: BorderSide(color: _line)))),
+                  Expanded(child: _buildParamCell('感光度', _isoController, border: Border(right: BorderSide(color: _line)))),
                   Expanded(child: _buildParamCell('焦距', _focalController)),
                 ],
               ),
@@ -359,19 +360,19 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
   Widget _buildParamCell(String label, TextEditingController controller, {Border? border}) {
     return Container(
       height: 74,
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
+      padding: EdgeInsets.fromLTRB(14, 10, 14, 11),
       decoration: BoxDecoration(border: border),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(color: _muted, fontSize: 11, height: 1.4)),
-          const SizedBox(height: 1),
+          Text(label, style: TextStyle(color: _muted, fontSize: 11, height: 1.4)),
+          SizedBox(height: 1),
           SizedBox(
             height: 44,
             child: TextField(
               controller: controller,
-              style: const TextStyle(color: _text, fontSize: 15, fontWeight: FontWeight.w500, letterSpacing: -0.15),
-              decoration: const InputDecoration(
+              style: TextStyle(color: _text, fontSize: 15, fontWeight: FontWeight.w500, letterSpacing: -0.15),
+              decoration: InputDecoration(
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -385,17 +386,17 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
 
   Widget _buildLensField() {
     return Container(
-      constraints: const BoxConstraints(minHeight: 64),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      constraints: BoxConstraints(minHeight: 64),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: _surface,
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
       ),
       child: Row(
         children: [
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -405,14 +406,14 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           SizedBox(
             width: 120,
             child: TextField(
               controller: _lensController,
               textAlign: TextAlign.right,
-              style: const TextStyle(color: _muted, fontSize: 12),
-              decoration: const InputDecoration(
+              style: TextStyle(color: _muted, fontSize: 12),
+              decoration: InputDecoration(
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -428,10 +429,10 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('写入选项', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 12),
+        Text('写入选项', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
+        SizedBox(height: 12),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: _surface,
             border: Border.all(color: _line),
@@ -439,7 +440,7 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
           ),
           child: Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -449,7 +450,7 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
                   ],
                 ),
               ),
-              const Switch(
+              Switch(
                 value: false,
                 onChanged: null,
               ),
@@ -466,29 +467,29 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
       padding: EdgeInsets.fromLTRB(20, 12, 20, 12 + mathMax(34.0, bottom)),
       decoration: BoxDecoration(
         color: _bg.withValues(alpha: 0.96),
-        border: const Border(top: BorderSide(color: _line, width: 0.5)),
+        border: Border(top: BorderSide(color: _line, width: 0.5)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             '将应用到 ${widget.entryCount} 张照片',
-            style: const TextStyle(color: _muted, fontSize: 11, height: 1.4),
+            style: TextStyle(color: _muted, fontSize: 11, height: 1.4),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
             height: 52,
             child: ElevatedButton(
               onPressed: _save,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _text,
-                foregroundColor: Colors.white,
+                backgroundColor: RedesignTheme.palette.action,
+                foregroundColor: RedesignTheme.palette.onAction,
                 elevation: 0,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                textStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
-              child: const Text('保存相机信息'),
+              child: Text('保存相机信息'),
             ),
           ),
         ],
@@ -499,18 +500,18 @@ class _BatchCameraPageState extends State<BatchCameraPage> {
   InputDecoration _inputDecoration({required String hint}) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: _faint, fontSize: 14),
+      hintStyle: TextStyle(color: _faint, fontSize: 14),
       filled: true,
       fillColor: _surface,
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: _line),
+        borderSide: BorderSide(color: _line),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: _accent, width: 1.2),
+        borderSide: BorderSide(color: _accent, width: 1.2),
       ),
     );
   }

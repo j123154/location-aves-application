@@ -8,17 +8,19 @@ import 'package:aves/model/filters/favourite.dart';
 import 'package:aves/model/filters/filters.dart';
 import 'package:aves/model/filters/mime.dart';
 import 'package:aves/model/source/collection_source.dart';
+import 'package:aves/redesign/theme/redesign_theme.dart';
+import 'package:aves/redesign/ui/redesign_settings_page.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:aves/widgets/collection/collection_page.dart';
-import 'package:aves/redesign/ui/redesign_settings_page.dart';
 import 'package:aves/widgets/common/thumbnail/image.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
-class const RedesignAlbumsPage({
+class RedesignAlbumsPage({
   super.key,
   required final CollectionSource source,
+  final bool embedded = false,
 }) extends StatefulWidget {
   static const routeName = '/redesign/albums';
 
@@ -27,13 +29,13 @@ class const RedesignAlbumsPage({
 }
 
 class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
-  static const _bg = Color(0xFFFAFAF9);
-  static const _surface = Color(0xFFFFFFFF);
-  static const _text = Color(0xFF18181B);
-  static const _muted = Color(0xFF6B6B73);
-  static const _line = Color(0xFFE4E4E7);
-  static const _accent = Color(0xFF2563EB);
-  static const _accentSoft = Color(0xFFEEF4FF);
+  static Color get _bg => RedesignTheme.palette.bg;
+  static Color get _surface => RedesignTheme.palette.surface;
+  static Color get _text => RedesignTheme.palette.text;
+  static Color get _muted => RedesignTheme.palette.muted;
+  static Color get _line => RedesignTheme.palette.line;
+  static Color get _accent => RedesignTheme.palette.accent;
+  static Color get _accentSoft => RedesignTheme.palette.accentSoft;
 
   _AlbumSegment _segment = _AlbumSegment.albums;
 
@@ -99,31 +101,41 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
       backgroundColor: _bg,
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
           children: [
-            _buildHeader(context, albums.length, places.length),
-            const SizedBox(height: 20),
-            _buildMetaCard(context),
-            if (_segment == _AlbumSegment.albums) ...[
-              _buildSectionHead('智能相簿', '自动整理'),
-              _buildSmartGrid(context, smart),
-              _buildSectionHead('我的相簿', '按更新时间'),
-              _buildMyAlbums(context, albums),
-            ] else if (_segment == _AlbumSegment.places)
-              _buildPlaces(context, places)
-            else
-              _buildEmpty(context),
-            const SizedBox(height: 32),
-            const Text(
-              '只为本地照片建立相簿，不上传云端',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: _muted, fontSize: 11, height: 1.6),
+            ColoredBox(
+              color: _bg,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: _buildHeader(context, albums.length, places.length),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
+                children: [
+                  if (_segment == _AlbumSegment.albums) ...[
+                    _buildSectionHead('智能相簿', '自动整理'),
+                    _buildSmartGrid(context, smart),
+                    _buildSectionHead('我的相簿', '按更新时间'),
+                    _buildMyAlbums(context, albums),
+                  ] else if (_segment == _AlbumSegment.places)
+                    _buildPlaces(context, places)
+                  else
+                    _buildEmpty(context),
+                  SizedBox(height: 32),
+                  Text(
+                    '只为本地照片建立相簿，不上传云端',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: _muted, fontSize: 11, height: 1.6),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: _buildTabBar(context),
+      bottomNavigationBar: widget.embedded ? null : _buildTabBar(context),
     );
   }
 
@@ -139,7 +151,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text(
+                  Text(
                     'aves',
                     style: TextStyle(
                       color: _text,
@@ -152,22 +164,22 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                   Container(
                     width: 4,
                     height: 4,
-                    margin: const EdgeInsets.only(left: 2, bottom: 2),
-                    decoration: const BoxDecoration(color: _accent, shape: BoxShape.circle),
+                    margin: EdgeInsets.only(left: 2, bottom: 2),
+                    decoration: BoxDecoration(color: _accent, shape: BoxShape.circle),
                   ),
                 ],
               ),
-              const Spacer(),
+              Spacer(),
               IconButton(
                 onPressed: () => _toast(context, '新建相簿请在 Aves 相册页操作'),
-                icon: const Icon(AIcons.add, size: 21),
+                icon: Icon(AIcons.add, size: 21),
                 tooltip: '新建相簿',
               ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        const Text(
+        SizedBox(height: 12),
+        Text(
           '相簿',
           style: TextStyle(
             color: _text,
@@ -177,12 +189,12 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
             height: 1.14,
           ),
         ),
-        const SizedBox(height: 7),
+        SizedBox(height: 7),
         Text(
           '${albumCount} 个相簿 · $placeCount 个地点',
-          style: const TextStyle(color: _muted, fontSize: 14, height: 1.4),
+          style: TextStyle(color: _muted, fontSize: 14, height: 1.4),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
         _buildSegmented(),
       ],
     );
@@ -196,12 +208,12 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
       (_AlbumSegment.tags, '标签'),
     ];
     return Container(
-      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: _line, width: 0.5))),
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: _line, width: 0.5))),
       child: Row(
         children: [
           for (final item in items)
             Padding(
-              padding: const EdgeInsets.only(right: 24),
+              padding: EdgeInsets.only(right: 24),
               child: InkWell(
                 onTap: () => setState(() => _segment = item.$1),
                 child: SizedBox(
@@ -217,13 +229,13 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                           fontWeight: _segment == item.$1 ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                       Container(
                         height: 2,
                         width: 20,
                         decoration: BoxDecoration(
                           color: _segment == item.$1 ? _accent : Colors.transparent,
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(2)),
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(2)),
                         ),
                       ),
                     ],
@@ -236,59 +248,14 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
     );
   }
 
-  Widget _buildMetaCard(BuildContext context) {
-    return InkWell(
-      onTap: () => _toast(context, '在媒体集选择照片后，可批量整理位置、时间和相机信息'),
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: _surface,
-          border: Border.all(color: _line),
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(color: _accentSoft, borderRadius: BorderRadius.circular(6)),
-              child: const Icon(AIcons.location, size: 20, color: _accent),
-            ),
-            const SizedBox(width: 12),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('批量整理照片信息', style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4)),
-                  SizedBox(height: 1),
-                  Text('位置、时间、相机品牌，一次改完', style: TextStyle(color: _muted, fontSize: 12, height: 1.45)),
-                ],
-              ),
-            ),
-            const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('开始', style: TextStyle(color: _accent, fontSize: 12, fontWeight: FontWeight.w500)),
-                SizedBox(width: 2),
-                Icon(AIcons.next, size: 15, color: _accent),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildSectionHead(String title, String meta) {
     return Padding(
-      padding: const EdgeInsets.only(top: 24, bottom: 12),
+      padding: EdgeInsets.only(top: 24, bottom: 12),
       child: Row(
         children: [
-          Text(title, style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
-          const Spacer(),
-          Text(meta, style: const TextStyle(color: _muted, fontSize: 12)),
+          Text(title, style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w600)),
+          Spacer(),
+          Text(meta, style: TextStyle(color: _muted, fontSize: 12)),
         ],
       ),
     );
@@ -298,9 +265,9 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
     final width = (MediaQuery.sizeOf(context).width - 40 - 12) / 2;
     return GridView.builder(
       shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
+      physics: NeverScrollableScrollPhysics(),
       padding: EdgeInsets.zero,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 12,
         mainAxisSpacing: 16,
@@ -336,10 +303,10 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                   else
                     ColoredBox(
                       color: _surface,
-                      child: Icon(album.icon ?? AIcons.album, size: 38, color: const Color(0xFF97979F)),
+                      child: Icon(album.icon ?? AIcons.album, size: 38, color: Color(0xFF97979F)),
                     ),
                   if (album.name == '视频')
-                    const Center(
+                    Center(
                       child: DecoratedBox(
                         decoration: BoxDecoration(color: Color(0x6B18181B), shape: BoxShape.circle),
                         child: SizedBox(
@@ -353,7 +320,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
               ),
             ),
           ),
-          const SizedBox(height: 9),
+          SizedBox(height: 9),
           Row(
             children: [
               Expanded(
@@ -361,13 +328,13 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                   album.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
+                  style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Text(
                 '${album.entries.length}',
-                style: const TextStyle(color: _muted, fontSize: 12, height: 1.4),
+                style: TextStyle(color: _muted, fontSize: 12, height: 1.4),
               ),
             ],
           ),
@@ -378,7 +345,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
 
   Widget _buildMyAlbums(BuildContext context, List<_AlbumGroup> albums) {
     if (albums.isEmpty) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(child: Text('还没有相簿', style: TextStyle(color: _muted, fontSize: 14))),
       );
@@ -388,13 +355,13 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
         color: _surface,
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: const [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Color(0x0F18181B), blurRadius: 2, offset: Offset(0, 1))],
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           for (var i = 0; i < albums.length; i++) ...[
-            if (i > 0) const Padding(padding: EdgeInsets.only(left: 76), child: Divider(height: 0.5, color: _line)),
+            if (i > 0) Padding(padding: EdgeInsets.only(left: 76), child: Divider(height: 0.5, color: _line)),
             _buildAlbumRow(context, albums[i]),
           ],
         ],
@@ -410,7 +377,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
       child: SizedBox(
         height: 72,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
               ClipRRect(
@@ -431,7 +398,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                         ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -441,22 +408,22 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                       album.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
+                      style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
                     ),
-                    const SizedBox(height: 3),
+                    SizedBox(height: 3),
                     Text(
                       '${album.entries.length} 张 · 本地相簿',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: _muted, fontSize: 12, height: 1.45),
+                      style: TextStyle(color: _muted, fontSize: 12, height: 1.45),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Text(
                 _relativeDate(last),
-                style: const TextStyle(color: _muted, fontSize: 11, height: 1.4),
+                style: TextStyle(color: _muted, fontSize: 11, height: 1.4),
               ),
             ],
           ),
@@ -474,9 +441,9 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
         _buildSectionHead('地点', '按照片数量'),
         GridView.builder(
           shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
+          physics: NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
             mainAxisSpacing: 16,
@@ -504,7 +471,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 9),
+                  SizedBox(height: 9),
                   Row(
                     children: [
                       Expanded(
@@ -512,10 +479,10 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
                           place.place,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
+                          style: TextStyle(color: _text, fontSize: 14, fontWeight: FontWeight.w500, height: 1.4),
                         ),
                       ),
-                      Text('${place.entries.length}', style: const TextStyle(color: _muted, fontSize: 12)),
+                      Text('${place.entries.length}', style: TextStyle(color: _muted, fontSize: 12)),
                     ],
                   ),
                 ],
@@ -528,7 +495,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
   }
 
   Widget _buildEmpty(BuildContext context) {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.symmetric(vertical: 80),
       child: Center(
         child: Text('这里还没有内容', style: TextStyle(color: _muted, fontSize: 14)),
@@ -539,10 +506,10 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
   Widget _buildTabBar(BuildContext context) {
     return Container(
       height: 83,
-      padding: const EdgeInsets.only(top: 5, bottom: 34),
+      padding: EdgeInsets.only(top: 5, bottom: 34),
       decoration: BoxDecoration(
         color: _bg.withValues(alpha: 0.9),
-        border: const Border(top: BorderSide(color: _line, width: 0.5)),
+        border: Border(top: BorderSide(color: _line, width: 0.5)),
       ),
       child: Row(
         children: [
@@ -559,7 +526,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
             active: false,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
-                settings: const RouteSettings(name: RedesignSettingsPage.routeName),
+                settings: RouteSettings(name: RedesignSettingsPage.routeName),
                 builder: (_) => RedesignSettingsPage(source: widget.source),
               ),
             ),
@@ -578,7 +545,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, size: 23, color: color),
-            const SizedBox(height: 3),
+            SizedBox(height: 3),
             Text(
               label,
               maxLines: 1,
@@ -606,7 +573,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
   void _openFilters(Set<CollectionFilter> filters) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        settings: const RouteSettings(name: CollectionPage.routeName),
+        settings: RouteSettings(name: CollectionPage.routeName),
         builder: (_) => CollectionPage(source: widget.source, filters: filters),
       ),
     );
@@ -619,7 +586,7 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
         SnackBar(
           content: Text(message),
           behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
+          duration: Duration(seconds: 2),
         ),
       );
   }
@@ -636,13 +603,13 @@ class _RedesignAlbumsPageState extends State<RedesignAlbumsPage> {
   }
 }
 
-class const _AlbumGroup({
+class _AlbumGroup({
   required final String name,
   required final List<AvesEntry> entries,
   final String? directory,
   final IconData? icon,
 });
 
-class const _PlaceGroup({required final String place, required final List<AvesEntry> entries});
+class _PlaceGroup({required final String place, required final List<AvesEntry> entries});
 
 enum _AlbumSegment { albums, places, people, tags }
