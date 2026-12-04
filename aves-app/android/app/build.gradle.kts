@@ -4,10 +4,11 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.ksp)
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+apply(plugin = "com.google.devtools.ksp")
 
 // `packageName` is the Kotlin/namespace package of the upstream code.
 // `appId` is the installable application id for this redesign fork.

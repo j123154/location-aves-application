@@ -4,9 +4,21 @@ buildscript {
     println("Tasks=${gradle.startParameter.taskNames}")
     println("Extra=\n${extra.properties.entries.map { kv -> "  ${kv.key}=${kv.value}" }.sorted().joinToString("\n")}")
 
-    // conditional dependencies cannot be moved to the static `plugins` block
-    if (rootProject.extra["aves_useCrashlytics"] as Boolean) {
-        dependencies {
+    repositories {
+        maven("https://maven.aliyun.com/repository/central")
+        maven("https://repo.huaweicloud.com/repository/maven")
+        maven("https://repo1.maven.org/maven2")
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // Resolve the KSP plugin directly. On shared CI IPs the Gradle plugin
+        // marker can be hidden behind Maven Central rate limiting/mirrors.
+        classpath("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.5")
+
+        // conditional dependencies cannot be moved to the static `plugins` block
+        if (rootProject.extra["aves_useCrashlytics"] as Boolean) {
             // GMS & Firebase Crashlytics (used by some flavors only)
             classpath(libs.google.gms)
             classpath(libs.google.firebase.crashlytics)

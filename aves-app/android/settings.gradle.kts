@@ -16,6 +16,8 @@ pluginManagement {
         maven("https://maven.aliyun.com/repository/google")
         maven("https://maven.aliyun.com/repository/central")
         maven("https://maven.aliyun.com/repository/gradle-plugin")
+        maven("https://repo.huaweicloud.com/repository/maven")
+        maven("https://repo1.maven.org/maven2")
         google()
         mavenCentral()
         gradlePluginPortal()
