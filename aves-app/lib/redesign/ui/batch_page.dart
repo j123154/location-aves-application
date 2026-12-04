@@ -17,7 +17,7 @@ import 'package:aves/widgets/common/thumbnail/image.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
-class BatchPage({
+class const BatchPage({
   super.key,
   required final Set<AvesEntry> entries,
   required final CollectionSource source,

@@ -5,7 +5,7 @@ import 'package:aves/redesign/theme/redesign_theme.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class BatchTimePage({
+class const BatchTimePage({
   super.key,
   required final AvesEntry entry,
   required final int entryCount,

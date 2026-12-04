@@ -9,7 +9,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-class BatchLocationPage({
+class const BatchLocationPage({
   super.key,
   required final AmapConfig config,
   required final int entryCount,
@@ -28,14 +28,13 @@ class _BatchLocationPageState extends State<BatchLocationPage> {
   static Color get _muted => RedesignTheme.palette.muted;
   static Color get _line => RedesignTheme.palette.line;
   static Color get _accent => RedesignTheme.palette.accent;
-  static Color get _accentSoft => RedesignTheme.palette.accentSoft;
 
   late final WebViewController _controller;
   late LatLng _selected;
   final _searchController = TextEditingController();
   bool _precise = true;
 
-  static _recent = <(String, String, LatLng)>[
+  static const _recent = <(String, String, LatLng)>[
     ('上海 · 武康路', '徐汇区 · 武康路 210 号', LatLng(31.2078, 121.4383)),
     ('三亚 · 海棠湾', '海棠区 · 海棠北路', LatLng(18.3094, 109.7341)),
     ('杭州 · 良渚文化村', '余杭区 · 玉鸟路', LatLng(30.3821, 120.0459)),

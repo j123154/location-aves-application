@@ -13,7 +13,7 @@ import 'package:aves/services/common/services.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class RedesignViewerPage({
+class const RedesignViewerPage({
   super.key,
   required final AvesEntry entry,
   required final CollectionSource source,

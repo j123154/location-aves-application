@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 enum RedesignTab { photos, albums, settings }
 
-class RedesignTabBar({
+class const RedesignTabBar({
   super.key,
   required final RedesignTab active,
   required final ValueChanged<RedesignTab> onSelected,

@@ -17,7 +17,7 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
-class RedesignAlbumsPage({
+class const RedesignAlbumsPage({
   super.key,
   required final CollectionSource source,
   final bool embedded = false,

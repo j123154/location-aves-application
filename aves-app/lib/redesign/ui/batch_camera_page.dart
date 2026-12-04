@@ -6,7 +6,7 @@ import 'package:aves/redesign/theme/redesign_theme.dart';
 import 'package:aves/theme/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class BatchCameraPage({super.key, required final int entryCount}) extends StatefulWidget {
+class const BatchCameraPage({super.key, required final int entryCount}) extends StatefulWidget {
   static const routeName = '/redesign/batch/camera';
 
   @override

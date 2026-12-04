@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Keeps the tab bar outside the three pages, so switching tabs does not
 /// animate or rebuild the bar itself.
-class RedesignShell({
+class const RedesignShell({
   super.key,
   required final CollectionSource source,
 }) extends StatefulWidget {

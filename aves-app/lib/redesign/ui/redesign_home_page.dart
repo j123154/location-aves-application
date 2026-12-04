@@ -28,7 +28,7 @@ const bool kRedesignHome = bool.fromEnvironment('REDESIGN_HOME', defaultValue: t
 ///
 /// It uses the same `CollectionSource`/`CollectionLens` as Aves, so the photos,
 /// videos and metadata are real.
-class RedesignHomePage({
+class const RedesignHomePage({
   super.key,
   required final CollectionSource source,
   final bool embedded = false,
