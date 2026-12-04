@@ -265,7 +265,7 @@ dependencies {
 
     testImplementation(libs.junit)
 
-    ksp(libs.glideKsp)
+    add("ksp", libs.glideKsp)
 
     compileOnly(rootProject.findProject(":streams_channel")!!)
 }
